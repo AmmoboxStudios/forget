@@ -19,13 +19,40 @@
     </script>
     <link rel="stylesheet" type="text/css" href="./pico.min.css" />
     <style>
+      /* Dark theme background */
+      [data-theme="dark"] body {
+        background-color: #000;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+
+      [data-theme="dark"] html {
+        background-color: #000;
+      }
+
+      [data-theme="dark"] main {
+        flex: 1;
+      }
+
+      /* Consistent background for text fields and content areas */
+      [data-theme="dark"] textarea,
+      [data-theme="dark"] article {
+        background-color: #1a1a1a;
+        border-color: #333;
+      }
+
+      [data-theme="light"] textarea,
+      [data-theme="light"] article {
+        background-color: #f5f5f5;
+        border-color: #ddd;
+      }
+
       #notification {
         position: fixed;
         top: 20px;
         left: 50%;
         transform: translateX(-50%);
-        background-color: var(--pico-primary);
-        color: white;
         padding: 1rem 2rem;
         border-radius: var(--pico-border-radius);
         text-align: center;
@@ -43,7 +70,55 @@
       }
       #copy-button {
         width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
       }
+
+      /* Light mode: black button with white content */
+      [data-theme="light"] #copy-button {
+        background-color: #000;
+        color: #fff;
+        border-color: #000;
+      }
+
+      [data-theme="light"] #copy-button:hover {
+        background-color: #333;
+        border-color: #333;
+      }
+
+      [data-theme="light"] #copy-button svg {
+        fill: #fff;
+      }
+
+      /* Dark mode: white button with black content */
+      [data-theme="dark"] #copy-button {
+        background-color: #fff;
+        color: #000;
+        border-color: #fff;
+      }
+
+      [data-theme="dark"] #copy-button:hover {
+        background-color: #e0e0e0;
+        border-color: #e0e0e0;
+      }
+
+      [data-theme="dark"] #copy-button svg {
+        fill: #000;
+      }
+
+      /* Notification styling */
+      [data-theme="light"] #notification {
+        background-color: #000;
+        color: #fff;
+      }
+
+      [data-theme="dark"] #notification {
+        background-color: #fff;
+        color: #000;
+      }
+
       #company-logo {
         display: none;
         text-align: center;
@@ -56,9 +131,13 @@
       footer {
         display: none;
         text-align: center;
-        margin-top: 3rem;
-        padding-top: 2rem;
+        margin-top: auto;
+        padding: 2rem 0;
         border-top: 1px solid var(--pico-muted-border-color);
+      }
+
+      [data-theme="dark"] footer {
+        border-top-color: #333;
       }
     </style>
   </head>
@@ -74,13 +153,20 @@
       <article id="response-container">
         <div id="note-content"></div>
       </article>
-      <button id="copy-button" onclick="copyContent()" style="display: none">Copy</button>
+      <button id="copy-button" onclick="copyContent()" style="display: none">
+        <svg width="16" height="16" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/>
+        </svg>
+        Copy
+      </button>
       <div id="notification">Content copied to clipboard</div>
-
-      <footer id="company-footer">
-        <p>Powered by <a id="footer-link" href="#" target="_blank" rel="noopener noreferrer"></a></p>
-      </footer>
     </main>
+
+    <footer id="company-footer">
+      <div class="container">
+        <p>Powered by <a id="footer-link" href="#" target="_blank" rel="noopener noreferrer"></a></p>
+      </div>
+    </footer>
 
     <script>
       // Load branding configuration
