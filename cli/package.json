@@ -1,0 +1,28 @@
+{
+  "name": "forget-cli",
+  "version": "1.0.0",
+  "description": "CLI tool for creating and reading self-destructing encrypted notes using the Forget backend",
+  "type": "module",
+  "bin": {
+    "forget": "./bin/forget.js"
+  },
+  "scripts": {
+    "link": "npm link",
+    "unlink": "npm unlink -g"
+  },
+  "keywords": [
+    "forget",
+    "notes",
+    "encryption",
+    "cli",
+    "self-destruct"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "commander": "^11.0.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
