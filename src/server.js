@@ -17,6 +17,8 @@ const PORT = process.env.PORT || 8787;
 const STORAGE_BACKEND = process.env.STORAGE_BACKEND || 'memory';
 const REDIS_URL = process.env.REDIS_URL || 'redis://localhost:6379';
 const NOTE_TTL = parseInt(process.env.NOTE_TTL || '3600');
+const COMPANY_LOGO_URL = process.env.COMPANY_LOGO_URL || '';
+const COMPANY_SITE_URL = process.env.COMPANY_SITE_URL || '';
 
 // Initialize storage backend based on configuration
 let storage;
@@ -38,6 +40,14 @@ app.use(express.static(path.join(__dirname, '../public')));
 // Health check endpoint
 app.get('/health', (req, res) => {
   res.json({ status: 'ok', storage: STORAGE_BACKEND });
+});
+
+// Branding configuration endpoint
+app.get('/config', (req, res) => {
+  res.json({
+    companyLogoUrl: COMPANY_LOGO_URL,
+    companySiteUrl: COMPANY_SITE_URL
+  });
 });
 
 // Create note endpoint

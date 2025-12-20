@@ -1,9 +1,22 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Fire</title>
+    <script>
+      // Set theme based on user's color scheme preference
+      // This runs before page loads to prevent flash of wrong theme
+      (function() {
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.setAttribute('data-theme', prefersDark ? 'dark' : 'light');
+
+        // Listen for changes in color scheme preference
+        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
+          document.documentElement.setAttribute('data-theme', e.matches ? 'dark' : 'light');
+        });
+      })();
+    </script>
     <link rel="stylesheet" type="text/css" href="./pico.min.css" />
     <style>
       #notification {
@@ -25,16 +38,37 @@
       }
       #response-message {
         word-break: break-all;
+        margin-bottom: 1rem;
       }
-      .button-group {
-        display: flex;
-        gap: 1rem;
-        align-items: center;
+      #copy-button {
+        width: 100%;
+      }
+      #company-logo {
+        display: none;
+        text-align: center;
+        margin-bottom: 2rem;
+      }
+      #company-logo img {
+        max-width: 200px;
+        height: auto;
+      }
+      footer {
+        display: none;
+        text-align: center;
+        margin-top: 3rem;
+        padding-top: 2rem;
+        border-top: 1px solid var(--pico-muted-border-color);
       }
     </style>
   </head>
   <body>
     <main class="container">
+      <header id="company-logo">
+        <a id="logo-link" href="#" target="_blank" rel="noopener noreferrer">
+          <img id="logo-img" src="" alt="Company Logo" />
+        </a>
+      </header>
+
       <h1>Fire</h1>
 
       <form id="create-note-form">
@@ -48,13 +82,56 @@
       </form>
 
       <article id="response-container">
-        <div class="button-group">
-          <div id="response-message"></div>
-          <button id="copy-button" onclick="copyContent()" class="secondary">Copy</button>
-        </div>
+        <div id="response-message"></div>
       </article>
+      <button id="copy-button" onclick="copyContent()" style="display: none">Copy</button>
       <div id="notification">Content copied to clipboard</div>
+
+      <footer id="company-footer">
+        <p>Powered by <a id="footer-link" href="#" target="_blank" rel="noopener noreferrer"></a></p>
+      </footer>
     </main>
+
+    <script>
+      // Load branding configuration
+      async function loadBranding() {
+        try {
+          const response = await fetch('/config')
+          if (response.ok) {
+            const config = await response.json()
+
+            // Show logo if provided
+            if (config.companyLogoUrl) {
+              const logoImg = document.getElementById('logo-img')
+              const logoLink = document.getElementById('logo-link')
+              logoImg.src = config.companyLogoUrl
+
+              if (config.companySiteUrl) {
+                logoLink.href = config.companySiteUrl
+              } else {
+                logoLink.removeAttribute('href')
+                logoLink.style.cursor = 'default'
+              }
+
+              document.getElementById('company-logo').style.display = 'block'
+            }
+
+            // Show footer if company site URL is provided
+            if (config.companySiteUrl) {
+              const footerLink = document.getElementById('footer-link')
+              footerLink.href = config.companySiteUrl
+              footerLink.textContent = new URL(config.companySiteUrl).hostname
+              document.getElementById('company-footer').style.display = 'block'
+            }
+          }
+        } catch (error) {
+          console.error('Error loading branding config:', error)
+        }
+      }
+
+      // Load branding on page load
+      loadBranding()
+    </script>
 
     <script>
       // Encryption utilities using Web Crypto API
@@ -135,6 +212,7 @@
               document.getElementById("response-message").textContent = shareUrl
               document.getElementById("response-container").style.display =
                 "block"
+              document.getElementById("copy-button").style.display = "block"
             } else {
               document.getElementById("response-message").textContent =
                 "Failed to create note."
