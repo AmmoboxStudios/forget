@@ -4,12 +4,12 @@ services:
       context: .
       dockerfile: Dockerfile
     ports:
-      - "8787:8787"
+      - "8081:8081"
     environment:
       - STORAGE_BACKEND=redis
       - REDIS_URL=redis://redis:6379
-      - PORT=8787
-      - NOTE_TTL=3600
+      - PORT=8081
+      - NOTE_TTL=60
     depends_on:
       - redis
     restart: unless-stopped

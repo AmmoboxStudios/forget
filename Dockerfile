@@ -1,19 +1,14 @@
-FROM node:20-alpine
+FROM node:lts-alpine
 
 WORKDIR /app
 
-# Copy package files
 COPY package*.json ./
 
-# Install dependencies
-RUN npm ci --only=production
+RUN npm install --production
 
-# Copy source code and frontend
 COPY src/ ./src/
 COPY public/ ./public/
 
-# Expose port
-EXPOSE 8787
+EXPOSE 8081
 
-# Start the server
 CMD ["node", "src/server.js"]
