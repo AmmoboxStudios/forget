@@ -1,27 +1,50 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Forget</title>
-    <link rel="stylesheet" type="text/css" href="./styles.css" />
-    <!-- Include Font Awesome CSS -->
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css"
-    />
+    <link rel="stylesheet" type="text/css" href="./pico.min.css" />
+    <style>
+      #notification {
+        position: fixed;
+        top: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        background-color: var(--pico-primary);
+        color: white;
+        padding: 1rem 2rem;
+        border-radius: var(--pico-border-radius);
+        text-align: center;
+        display: none;
+        z-index: 1000;
+      }
+      article {
+        margin-top: 20px;
+        display: none;
+      }
+      #note-content {
+        word-break: break-word;
+        white-space: pre-wrap;
+      }
+      .button-group {
+        display: flex;
+        gap: 1rem;
+        align-items: center;
+      }
+    </style>
   </head>
   <body>
-    <div class="container">
+    <main class="container">
       <h1>Forget</h1>
-      <div class="response-container" style="display: none">
-        <div id="note-content"></div>
-        <button id="copy-button" onclick="copyContent()">
-          <i class="far fa-copy"></i>
-        </button>
-      </div>
+      <article id="response-container">
+        <div class="button-group">
+          <div id="note-content"></div>
+          <button id="copy-button" onclick="copyContent()" class="secondary">Copy</button>
+        </div>
+      </article>
       <div id="notification">Content copied to clipboard</div>
-    </div>
+    </main>
 
     <script>
       // Decryption utilities using Web Crypto API
@@ -84,14 +107,14 @@
         if (!noteId) {
           document.getElementById("note-content").textContent =
             "Note ID not found in URL."
-          document.querySelector(".response-container").style.display = "flex"
+          document.getElementById("response-container").style.display = "block"
           return
         }
 
         if (!keyString) {
           document.getElementById("note-content").textContent =
             "Encryption key not found in URL. The link may be incomplete."
-          document.querySelector(".response-container").style.display = "flex"
+          document.getElementById("response-container").style.display = "block"
           return
         }
 
@@ -113,13 +136,13 @@
           const noteContent = await decryptContent(encryptedContent, key)
 
           document.getElementById("note-content").textContent = noteContent
-          document.querySelector(".response-container").style.display = "flex"
+          document.getElementById("response-container").style.display = "block"
           document.getElementById("copy-button").style.display = "inline"
         } catch (error) {
           console.error("Error retrieving or decrypting note:", error)
           document.getElementById("note-content").textContent =
             "Note not found, already read, or decryption failed."
-          document.querySelector(".response-container").style.display = "flex"
+          document.getElementById("response-container").style.display = "block"
         }
       }
 
