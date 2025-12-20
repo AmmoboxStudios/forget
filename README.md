@@ -58,7 +58,7 @@ Access the app at `http://localhost:8081`
 
 | Variable | Default | Description |
 |----------|---------|-------------|
-| `PORT` | `8787` | Server port |
+| `PORT` | `8081` | Server port |
 | `STORAGE_BACKEND` | `memory` | Storage backend: `memory` or `redis` |
 | `REDIS_URL` | `redis://localhost:6379` | Redis connection URL (if using Redis) |
 | `NOTE_TTL` | `60` | Note time-to-live in seconds |
