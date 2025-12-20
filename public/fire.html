@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fire</title>
+    <link rel="stylesheet" type="text/css" href="./styles.css" />
+    <!-- Include Font Awesome CSS -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css"
+    />
+  </head>
+  <body>
+    <div class="container">
+      <h1>Fire</h1>
+
+      <form id="create-note-form">
+        <textarea
+          id="note-content"
+          name="note-content"
+          placeholder="Enter Note Content"
+        ></textarea>
+        <button type="submit">Submit</button>
+      </form>
+
+      <div class="response-container" style="display: none">
+        <div id="response-message"></div>
+        <button id="copy-button" onclick="copyContent()">
+          <i class="far fa-copy"></i>
+        </button>
+      </div>
+      <div id="notification">Content copied to clipboard</div>
+    </div>
+
+    <script>
+      // Encryption utilities using Web Crypto API
+      async function generateKey() {
+        return await crypto.subtle.generateKey(
+          {
+            name: "AES-GCM",
+            length: 256,
+          },
+          true,
+          ["encrypt", "decrypt"]
+        )
+      }
+
+      async function encryptContent(content, key) {
+        const encoder = new TextEncoder()
+        const data = encoder.encode(content)
+        const iv = crypto.getRandomValues(new Uint8Array(12))
+
+        const encryptedData = await crypto.subtle.encrypt(
+          {
+            name: "AES-GCM",
+            iv: iv,
+          },
+          key,
+          data
+        )
+
+        // Combine IV and encrypted data
+        const combined = new Uint8Array(iv.length + encryptedData.byteLength)
+        combined.set(iv, 0)
+        combined.set(new Uint8Array(encryptedData), iv.length)
+
+        // Convert to base64
+        return btoa(String.fromCharCode(...combined))
+      }
+
+      async function keyToString(key) {
+        const exported = await crypto.subtle.exportKey("raw", key)
+        const exportedKeyBuffer = new Uint8Array(exported)
+        return btoa(String.fromCharCode(...exportedKeyBuffer))
+      }
+
+      document
+        .getElementById("create-note-form")
+        .addEventListener("submit", async function (event) {
+          event.preventDefault()
+
+          const content = document.getElementById("note-content").value.trim()
+          const baseUrl = "" // Same origin - no need to specify URL
+
+          try {
+            // Generate encryption key
+            const key = await generateKey()
+
+            // Encrypt content
+            const encryptedContent = await encryptContent(content, key)
+
+            // Send encrypted content to backend
+            const response = await fetch(`${baseUrl}/create`, {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+              },
+              body: JSON.stringify({ content: encryptedContent }),
+            })
+
+            if (response.ok) {
+              const data = await response.json()
+              const noteId = data.noteId
+
+              // Convert key to string for URL
+              const keyString = await keyToString(key)
+
+              // Create shareable URL with encryption key in fragment
+              const shareUrl = `${window.location.origin}/forget?noteId=${noteId}#${keyString}`
+
+              document.getElementById("response-message").textContent = shareUrl
+              document.querySelector(".response-container").style.display =
+                "flex"
+            } else {
+              document.getElementById("response-message").textContent =
+                "Failed to create note."
+              document.querySelector(".response-container").style.display =
+                "flex"
+            }
+          } catch (error) {
+            console.error("Error creating note:", error)
+            document.getElementById("response-message").textContent =
+              "An error occurred while creating the note."
+            document.querySelector(".response-container").style.display = "flex"
+          }
+        })
+
+      function copyContent() {
+        const noteContent = document.getElementById("response-message").textContent
+        navigator.clipboard
+          .writeText(noteContent)
+          .then(() => {
+            showNotification()
+          })
+          .catch(error => console.error("Error copying content:", error))
+      }
+
+      function showNotification() {
+        const notification = document.getElementById("notification")
+        notification.style.display = "block"
+        setTimeout(() => {
+          notification.style.display = "none"
+        }, 3000)
+      }
+    </script>
+  </body>
+</html>

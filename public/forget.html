@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Forget</title>
+    <link rel="stylesheet" type="text/css" href="./styles.css" />
+    <!-- Include Font Awesome CSS -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css"
+    />
+  </head>
+  <body>
+    <div class="container">
+      <h1>Forget</h1>
+      <div class="response-container" style="display: none">
+        <div id="note-content"></div>
+        <button id="copy-button" onclick="copyContent()">
+          <i class="far fa-copy"></i>
+        </button>
+      </div>
+      <div id="notification">Content copied to clipboard</div>
+    </div>
+
+    <script>
+      // Decryption utilities using Web Crypto API
+      async function stringToKey(keyString) {
+        const keyBuffer = Uint8Array.from(atob(keyString), c => c.charCodeAt(0))
+        return await crypto.subtle.importKey(
+          "raw",
+          keyBuffer,
+          {
+            name: "AES-GCM",
+            length: 256,
+          },
+          true,
+          ["encrypt", "decrypt"]
+        )
+      }
+
+      async function decryptContent(encryptedBase64, key) {
+        // Decode base64
+        const combined = Uint8Array.from(atob(encryptedBase64), c =>
+          c.charCodeAt(0)
+        )
+
+        // Extract IV and encrypted data
+        const iv = combined.slice(0, 12)
+        const encryptedData = combined.slice(12)
+
+        // Decrypt
+        const decryptedData = await crypto.subtle.decrypt(
+          {
+            name: "AES-GCM",
+            iv: iv,
+          },
+          key,
+          encryptedData
+        )
+
+        // Decode to string
+        const decoder = new TextDecoder()
+        return decoder.decode(decryptedData)
+      }
+
+      // Function to parse URL parameters
+      function getParameterByName(name, url) {
+        if (!url) url = window.location.href
+        name = name.replace(/[\[\]]/g, "\\$&")
+        var regex = new RegExp("[?&]" + name + "(=([^&#]*)|&|#|$)"),
+          results = regex.exec(url)
+        if (!results) return null
+        if (!results[2]) return ""
+        return decodeURIComponent(results[2].replace(/\+/g, " "))
+      }
+
+      // Main logic
+      async function retrieveAndDecryptNote() {
+        const baseUrl = "" // Same origin - no need to specify URL
+        const noteId = getParameterByName("noteId")
+        const keyString = window.location.hash.substring(1) // Remove # from hash
+
+        if (!noteId) {
+          document.getElementById("note-content").textContent =
+            "Note ID not found in URL."
+          document.querySelector(".response-container").style.display = "flex"
+          return
+        }
+
+        if (!keyString) {
+          document.getElementById("note-content").textContent =
+            "Encryption key not found in URL. The link may be incomplete."
+          document.querySelector(".response-container").style.display = "flex"
+          return
+        }
+
+        try {
+          // Fetch encrypted note content
+          const response = await fetch(`${baseUrl}/note/${noteId}`)
+
+          if (!response.ok) {
+            throw new Error("Failed to retrieve note.")
+          }
+
+          const data = await response.json()
+          const encryptedContent = data.content
+
+          // Import encryption key
+          const key = await stringToKey(keyString)
+
+          // Decrypt content
+          const noteContent = await decryptContent(encryptedContent, key)
+
+          document.getElementById("note-content").textContent = noteContent
+          document.querySelector(".response-container").style.display = "flex"
+          document.getElementById("copy-button").style.display = "inline"
+        } catch (error) {
+          console.error("Error retrieving or decrypting note:", error)
+          document.getElementById("note-content").textContent =
+            "Note not found, already read, or decryption failed."
+          document.querySelector(".response-container").style.display = "flex"
+        }
+      }
+
+      // Run on page load
+      retrieveAndDecryptNote()
+
+      function copyContent() {
+        const noteContent = document.getElementById("note-content").textContent
+        navigator.clipboard
+          .writeText(noteContent)
+          .then(() => {
+            showNotification()
+          })
+          .catch(error => console.error("Error copying content:", error))
+      }
+
+      function showNotification() {
+        const notification = document.getElementById("notification")
+        notification.style.display = "block"
+        setTimeout(() => {
+          notification.style.display = "none"
+        }, 3000)
+      }
+    </script>
+  </body>
+</html>
