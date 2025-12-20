@@ -29,9 +29,8 @@
 
 /* Navigation */
 nav {
-  width: 100%;
-  padding: 1rem 0;
-  margin-bottom: 2rem;
+  padding: var(--pico-spacing) 0;
+  margin-bottom: calc(var(--pico-spacing) * 2);
   border-bottom: 1px solid var(--pico-muted-border-color);
 }
 
@@ -42,7 +41,6 @@ nav {
 nav .container {
   max-width: var(--pico-container-max-width, 1280px);
   margin: 0 auto;
-  padding: 0 var(--pico-spacing, 1rem);
 }
 
 nav h2 {
@@ -60,7 +58,7 @@ nav .nav-logo {
 
 #notification {
   position: fixed;
-  top: 20px;
+  top: 1rem;
   left: 50%;
   transform: translateX(-50%);
   padding: 1rem 2rem;
@@ -71,22 +69,22 @@ nav .nav-logo {
 }
 
 article {
-  margin-top: 20px;
   display: none;
 }
 
-#response-message {
+#response-message,
+#note-content {
   word-break: break-all;
-  margin-bottom: 1rem;
+  margin-bottom: var(--pico-spacing);
 }
 
 #note-content {
-  word-break: break-word;
   white-space: pre-wrap;
-  margin-bottom: 1rem;
 }
 
-#copy-button {
+/* High-contrast button styling */
+#copy-button,
+#create-note-form button[type="submit"] {
   width: 100%;
   display: flex;
   align-items: center;
@@ -94,74 +92,40 @@ article {
   gap: 0.5rem;
 }
 
-/* Light mode: black button with white content */
-[data-theme="light"] #copy-button {
-  background-color: #000;
-  color: #fff;
-  border-color: #000;
-}
-
-[data-theme="light"] #copy-button:hover {
-  background-color: #333;
-  border-color: #333;
-}
-
-[data-theme="light"] #copy-button svg {
-  fill: #fff;
-}
-
-/* Dark mode: white button with black content */
-[data-theme="dark"] #copy-button {
-  background-color: #fff;
-  color: #000;
-  border-color: #fff;
-}
-
-[data-theme="dark"] #copy-button:hover {
-  background-color: #e0e0e0;
-  border-color: #e0e0e0;
-}
-
-[data-theme="dark"] #copy-button svg {
-  fill: #000;
-}
-
-/* Submit button styling */
-#create-note-form button[type="submit"] {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-}
-
-/* Light mode: black button with white content */
+/* Light mode: black buttons with white content */
+[data-theme="light"] #copy-button,
 [data-theme="light"] #create-note-form button[type="submit"] {
   background-color: #000;
   color: #fff;
   border-color: #000;
 }
 
+[data-theme="light"] #copy-button:hover,
 [data-theme="light"] #create-note-form button[type="submit"]:hover {
   background-color: #333;
   border-color: #333;
 }
 
+[data-theme="light"] #copy-button svg,
 [data-theme="light"] #create-note-form button[type="submit"] svg {
   fill: #fff;
 }
 
-/* Dark mode: white button with black content */
+/* Dark mode: white buttons with black content */
+[data-theme="dark"] #copy-button,
 [data-theme="dark"] #create-note-form button[type="submit"] {
   background-color: #fff;
   color: #000;
   border-color: #fff;
 }
 
+[data-theme="dark"] #copy-button:hover,
 [data-theme="dark"] #create-note-form button[type="submit"]:hover {
   background-color: #e0e0e0;
   border-color: #e0e0e0;
 }
 
+[data-theme="dark"] #copy-button svg,
 [data-theme="dark"] #create-note-form button[type="submit"] svg {
   fill: #000;
 }
@@ -177,10 +141,11 @@ article {
   color: #000;
 }
 
+/* Branding logo */
 #company-logo {
   display: none;
   text-align: center;
-  margin-bottom: 2rem;
+  margin-bottom: calc(var(--pico-spacing) * 2);
 }
 
 #company-logo img {
@@ -188,10 +153,11 @@ article {
   height: auto;
 }
 
+/* Footer */
 #main-footer {
   display: none;
   margin-top: auto;
-  padding: 2rem 0;
+  padding: calc(var(--pico-spacing) * 2) 0;
   border-top: 1px solid var(--pico-muted-border-color);
 }
 
@@ -203,11 +169,10 @@ article {
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 2rem;
+  gap: calc(var(--pico-spacing) * 2);
   flex-wrap: wrap;
 }
 
-/* When company footer is shown, spread them apart */
 #main-footer.has-company .container {
   justify-content: space-between;
 }
