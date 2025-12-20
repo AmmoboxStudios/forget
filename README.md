@@ -72,3 +72,26 @@ Access the app at `http://localhost:8081`
 ### Redis Storage
 - Persistent storage that survives server restart
 
+## Cloudflare Workers Deployment
+
+### Prerequisites
+- Cloudflare account (free tier works)
+- Install dependencies: `npm install`
+- Authenticate: `npx wrangler login`
+
+### Setup
+1. Create KV namespace:
+```bash
+npx wrangler kv:namespace create "NOTES"
+```
+
+2. Update `wrangler.toml` with the namespace ID returned above:
+```toml
+kv_namespaces = [{ binding = "NOTES", id = "your-namespace-id" }]
+```
+
+3. Deploy:
+```bash
+npm run deploy
+```
+
