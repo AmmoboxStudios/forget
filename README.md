@@ -1,4 +1,4 @@
-# Fire & Forget
+# <img width="32" height="32" alt="logo" src="https://github.com/opariffazman/forget/blob/main/public/logo.png" /> Fire & Forget
 
 A secure, self-destructing note sharing application with client-side encryption.
 
