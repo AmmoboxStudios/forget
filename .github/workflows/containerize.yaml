@@ -5,12 +5,14 @@ on:
     paths-ignore:
       - "**/*.md"
       - "assets"
+      - "cli"
     branches: [main]
   pull_request:
     branches: [main]
     paths-ignore:
       - "**/*.md"
       - "assets"
+      - "cli"
   workflow_dispatch:
 
 jobs:
