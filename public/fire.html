@@ -4,6 +4,10 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Fire</title>
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
     <script>
       // Set theme based on user's color scheme preference
       // This runs before page loads to prevent flash of wrong theme
@@ -18,177 +22,24 @@
       })();
     </script>
     <link rel="stylesheet" type="text/css" href="./pico.min.css" />
-    <style>
-      /* Dark theme background */
-      [data-theme="dark"] body {
-        background-color: #000;
-        min-height: 100vh;
-        display: flex;
-        flex-direction: column;
-      }
-
-      [data-theme="dark"] html {
-        background-color: #000;
-      }
-
-      [data-theme="dark"] main {
-        flex: 1;
-      }
-
-      /* Consistent background for text fields and content areas */
-      [data-theme="dark"] textarea,
-      [data-theme="dark"] article {
-        background-color: #1a1a1a;
-        border-color: #333;
-      }
-
-      [data-theme="light"] textarea,
-      [data-theme="light"] article {
-        background-color: #f5f5f5;
-        border-color: #ddd;
-      }
-
-      #notification {
-        position: fixed;
-        top: 20px;
-        left: 50%;
-        transform: translateX(-50%);
-        padding: 1rem 2rem;
-        border-radius: var(--pico-border-radius);
-        text-align: center;
-        display: none;
-        z-index: 1000;
-      }
-      article {
-        margin-top: 20px;
-        display: none;
-      }
-      #response-message {
-        word-break: break-all;
-        margin-bottom: 1rem;
-      }
-      #copy-button {
-        width: 100%;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 0.5rem;
-      }
-
-      /* Light mode: black button with white content */
-      [data-theme="light"] #copy-button {
-        background-color: #000;
-        color: #fff;
-        border-color: #000;
-      }
-
-      [data-theme="light"] #copy-button:hover {
-        background-color: #333;
-        border-color: #333;
-      }
-
-      [data-theme="light"] #copy-button svg {
-        fill: #fff;
-      }
-
-      /* Dark mode: white button with black content */
-      [data-theme="dark"] #copy-button {
-        background-color: #fff;
-        color: #000;
-        border-color: #fff;
-      }
-
-      [data-theme="dark"] #copy-button:hover {
-        background-color: #e0e0e0;
-        border-color: #e0e0e0;
-      }
-
-      [data-theme="dark"] #copy-button svg {
-        fill: #000;
-      }
-
-      /* Submit button styling */
-      #create-note-form button[type="submit"] {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 0.5rem;
-      }
-
-      /* Light mode: black button with white content */
-      [data-theme="light"] #create-note-form button[type="submit"] {
-        background-color: #000;
-        color: #fff;
-        border-color: #000;
-      }
-
-      [data-theme="light"] #create-note-form button[type="submit"]:hover {
-        background-color: #333;
-        border-color: #333;
-      }
-
-      [data-theme="light"] #create-note-form button[type="submit"] svg {
-        fill: #fff;
-      }
-
-      /* Dark mode: white button with black content */
-      [data-theme="dark"] #create-note-form button[type="submit"] {
-        background-color: #fff;
-        color: #000;
-        border-color: #fff;
-      }
-
-      [data-theme="dark"] #create-note-form button[type="submit"]:hover {
-        background-color: #e0e0e0;
-        border-color: #e0e0e0;
-      }
-
-      [data-theme="dark"] #create-note-form button[type="submit"] svg {
-        fill: #000;
-      }
-
-      /* Notification styling */
-      [data-theme="light"] #notification {
-        background-color: #000;
-        color: #fff;
-      }
-
-      [data-theme="dark"] #notification {
-        background-color: #fff;
-        color: #000;
-      }
-
-      #company-logo {
-        display: none;
-        text-align: center;
-        margin-bottom: 2rem;
-      }
-      #company-logo img {
-        max-width: 200px;
-        height: auto;
-      }
-      footer {
-        display: none;
-        text-align: center;
-        margin-top: auto;
-        padding: 2rem 0;
-        border-top: 1px solid var(--pico-muted-border-color);
-      }
-
-      [data-theme="dark"] footer {
-        border-top-color: #333;
-      }
-    </style>
+    <link rel="stylesheet" type="text/css" href="./styles.css" />
   </head>
   <body>
+    <nav>
+      <div class="container">
+        <h2>
+          <img src="/logo.png" alt="Fire & Forget Logo" class="nav-logo" />
+          Fire
+        </h2>
+      </div>
+    </nav>
+
     <main class="container">
       <header id="company-logo">
         <a id="logo-link" href="#" target="_blank" rel="noopener noreferrer">
           <img id="logo-img" src="" alt="Company Logo" />
         </a>
       </header>
-
-      <h1>Fire</h1>
 
       <form id="create-note-form">
         <textarea
@@ -217,9 +68,16 @@
       <div id="notification">Content copied to clipboard</div>
     </main>
 
-    <footer id="company-footer">
+    <footer id="main-footer">
       <div class="container">
-        <p>Powered by <a id="footer-link" href="#" target="_blank" rel="noopener noreferrer"></a></p>
+        <div id="company-footer">
+          <p>Source <a id="footer-link" href="#" target="_blank" rel="noopener noreferrer"></a></p>
+        </div>
+        <div id="attribution-footer">
+          <a href="https://www.flaticon.com/free-icons/time-bomb" title="time bomb icons - created by Abdul-Aziz" target="_blank" rel="noopener noreferrer">
+            <img src="/logo.png" alt="Icon by Abdul-Aziz - Flaticon" />
+          </a>
+        </div>
       </div>
     </footer>
 
@@ -253,10 +111,17 @@
               footerLink.href = config.companySiteUrl
               footerLink.textContent = new URL(config.companySiteUrl).hostname
               document.getElementById('company-footer').style.display = 'block'
+              document.getElementById('main-footer').classList.add('has-company')
             }
+
           }
+
+          // Always show main footer (for attribution)
+          document.getElementById('main-footer').style.display = 'block'
         } catch (error) {
           console.error('Error loading branding config:', error)
+          // Show footer even if config fails
+          document.getElementById('main-footer').style.display = 'block'
         }
       }
 
