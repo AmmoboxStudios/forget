@@ -64,7 +64,7 @@ async function handleCreate(request, storage) {
 
   const timestamp = Date.now();
   const noteId = sqids.encode([timestamp]); // Generate a unique ID using sqids
-  await storage.put(noteId, noteContent, { expirationTtl: 3600 }); // Note expires in 1 hour
+  await storage.put(noteId, noteContent, { expirationTtl: 60 }); // Note expires in 1 minute
 
   // Set CORS headers to allow cross-origin requests
   return new Response(JSON.stringify({ noteId }), {

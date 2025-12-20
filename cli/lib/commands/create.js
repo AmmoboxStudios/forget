@@ -10,7 +10,7 @@ import { createNote } from '../api.js';
  */
 export async function createCommand(text, options) {
   try {
-    const baseUrl = options.url || 'http://localhost:8787';
+    const baseUrl = options.url || 'http://localhost:8081';
 
     // Validate input
     if (!text || text.trim().length === 0) {

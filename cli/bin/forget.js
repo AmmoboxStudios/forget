@@ -26,14 +26,14 @@ program
 program
   .command('create <text>')
   .description('Create a new encrypted note')
-  .option('-u, --url <url>', 'Backend URL', 'http://localhost:8787')
+  .option('-u, --url <url>', 'Backend URL', 'http://localhost:8081')
   .action(createCommand);
 
 // Read command
 program
   .command('read <urlOrNoteId> [key]')
   .description('Read and decrypt a note (provide full URL or noteId + key)')
-  .option('-u, --url <url>', 'Backend URL (when using noteId + key)', 'http://localhost:8787')
+  .option('-u, --url <url>', 'Backend URL (when using noteId + key)', 'http://localhost:8081')
   .action(readCommand);
 
 // Parse arguments

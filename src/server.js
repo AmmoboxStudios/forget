@@ -13,10 +13,10 @@ const app = express();
 const sqids = new Sqids();
 
 // Configuration from environment variables
-const PORT = process.env.PORT || 8787;
+const PORT = process.env.PORT || 8081;
 const STORAGE_BACKEND = process.env.STORAGE_BACKEND || 'memory';
 const REDIS_URL = process.env.REDIS_URL || 'redis://localhost:6379';
-const NOTE_TTL = parseInt(process.env.NOTE_TTL || '3600');
+const NOTE_TTL = parseInt(process.env.NOTE_TTL || '60');
 const COMPANY_LOGO_URL = process.env.COMPANY_LOGO_URL || '';
 const COMPANY_SITE_URL = process.env.COMPANY_SITE_URL || '';
 

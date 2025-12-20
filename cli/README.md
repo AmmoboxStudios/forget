@@ -35,7 +35,7 @@ forget create "This is a secret message"
 ```
 
 **Options:**
-- `-u, --url <url>` - Backend URL (default: http://localhost:8787)
+- `-u, --url <url>` - Backend URL (default: http://localhost:8081)
 
 **Example with custom backend:**
 ```bash
@@ -47,7 +47,7 @@ forget create "Secret message" -u https://forget.example.com
 ✓ Note created successfully!
 
 Shareable URL:
-http://localhost:8787/forget?noteId=abc123#dGhpc2lzYXNlY3JldGtleQ==
+http://localhost:8081/forget?noteId=abc123#dGhpc2lzYXNlY3JldGtleQ==
 
 ⚠ Warning: This note will self-destruct after being read once!
 ```
@@ -58,7 +58,7 @@ You can read a note in two ways:
 
 #### 1. Using the full URL (recommended)
 ```bash
-forget read "http://localhost:8787/forget?noteId=abc123#dGhpc2lzYXNlY3JldGtleQ=="
+forget read "http://localhost:8081/forget?noteId=abc123#dGhpc2lzYXNlY3JldGtleQ=="
 ```
 
 #### 2. Using noteId and key separately
@@ -67,7 +67,7 @@ forget read abc123 dGhpc2lzYXNlY3JldGtleQ==
 ```
 
 **Options:**
-- `-u, --url <url>` - Backend URL (default: http://localhost:8787, only used when providing noteId + key)
+- `-u, --url <url>` - Backend URL (default: http://localhost:8081, only used when providing noteId + key)
 
 **Output:**
 ```

@@ -54,7 +54,7 @@ export async function readCommand(urlOrNoteId, keyString, options) {
       // First argument is noteId, second is key
       noteId = urlOrNoteId;
       key = keyString;
-      baseUrl = options.url || 'http://localhost:8787';
+      baseUrl = options.url || 'http://localhost:8081';
 
       if (!key) {
         console.error('\x1b[31mError: Encryption key is required\x1b[0m');

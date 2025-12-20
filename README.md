@@ -26,7 +26,7 @@ services:
     environment:
       - PORT=8081
       - STORAGE_BACKEND=memory
-      - NOTE_TTL=3600
+      - NOTE_TTL=60
       # Optional branding
       # - COMPANY_LOGO_URL=https://example.com/logo.png
       # - COMPANY_SITE_URL=https://example.com

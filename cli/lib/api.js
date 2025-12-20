@@ -5,7 +5,7 @@
 
 /**
  * Create a new encrypted note
- * @param {string} baseUrl - Backend URL (e.g., http://localhost:8787)
+ * @param {string} baseUrl - Backend URL (e.g., http://localhost:8081)
  * @param {string} encryptedContent - Base64-encoded encrypted content
  * @returns {Promise<{noteId: string}>} The created note ID
  */
