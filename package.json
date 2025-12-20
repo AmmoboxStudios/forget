@@ -1,23 +1,24 @@
 {
-  "name": "fire-n-forget-backend",
-  "version": "0.0.2",
-  "private": true,
-  "type": "module",
-  "scripts": {
-    "deploy": "wrangler deploy",
-    "dev": "wrangler dev",
-    "start": "wrangler dev",
-    "server": "node src/server.js",
-    "server:dev": "nodemon src/server.js"
-  },
-  "devDependencies": {
-    "wrangler": "^3.0.0",
-    "nodemon": "^3.0.0"
-  },
-  "dependencies": {
-    "sqids": "^0.3.0",
-    "express": "^4.18.0",
-    "cors": "^2.8.5",
-    "redis": "^4.6.0"
-  }
+	"name": "forget",
+	"version": "0.0.3",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"deploy": "wrangler deploy",
+		"dev": "wrangler dev",
+		"start": "wrangler dev",
+		"server": "node src/server.js",
+		"server:dev": "nodemon src/server.js"
+	},
+	"devDependencies": {
+		"nodemon": "^3.0.0",
+		"wrangler": "^3.0.0"
+	},
+	"dependencies": {
+		"@picocss/pico": "^2.1.1",
+		"cors": "^2.8.5",
+		"express": "^4.18.0",
+		"redis": "^4.6.0",
+		"sqids": "^0.3.0"
+	}
 }
