@@ -1,15 +1,13 @@
-# <img width="32" height="32" alt="logo" src="https://github.com/opariffazman/forget/blob/main/public/logo.png" /> Fire & Forget
+# <img width="32" height="32" alt="logo" src="https://github.com/opariffazman/forget/blob/main/public/logo.png" /> Forget
 
-A secure, self-destructing note sharing application with client-side encryption.
+A simple, secure, self-destructing note sharing web app.
 
 ## Features
 
 - **Client-side AES-GCM encryption** - Notes are encrypted in your browser before being sent
-- **Self-destructing** - Notes are deleted immediately after being read once
-- **No permanent storage** - Notes expire after a configurable TTL (default: 60 seconds)
-- **Privacy-focused** - Encryption keys never leave your browser or touch the server
+- **Self-destructing** - Notes are deleted immediately after being read
+- **No permanent storage** - Notes expire after a some time you set
 - **Customizable branding** - Add your company logo and links
-- **Light/Dark theme** - Respects user's system preference
 
 ## Quick Start
 
@@ -67,10 +65,10 @@ Access the app at `http://localhost:8081`
 
 ## Storage Backends
 
-### Memory Storage (Default)
+### Memory Storage
 - Simple, no external dependencies
 - Notes stored in process memory
 
-### Redis Storage Support
+### Redis Storage
 - Persistent storage that survives server restart
 
