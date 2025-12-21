@@ -11,9 +11,7 @@ A simple, secure, self-destructing note sharing web app.
 
 ## Quick Start
 
-### Using Docker
-
-#### Option 1: Using Pre-built Image
+### Option 1: Using Pre-built Image
 
 Create a `docker-compose.yml`:
 
@@ -43,27 +41,55 @@ services:
 #   redis-data:
 ```
 
-#### Option 2: Use docker-compose.yml in repo for development
+### Option 2: Use `docker-compose.yml` in this repo
+
+Clone this repo:
+```bash
+git@github.com:opariffazman/forget.git && cd forget
+```
 
 Then run:
 ```bash
 docker-compose up -d
 ```
 
-Access the app at `http://localhost:8081`
+Access the web app at `http://localhost:8081`
+
+### Option 3: Use Cloudflare Workers
+
+Cloudflare account is needed for this to work
+
+Install dependencies: `npm install`
+
+Authenticate: `npx wrangler login`
+
+Create KV namespace:
+```bash
+npx wrangler kv namespace create "NOTES"
+```
+
+Update `wrangler.toml` with the namespace ID returned above:
+```toml
+kv_namespaces = [{ binding = "NOTES", id = "your-namespace-id" }]
+```
+
+Deploy:
+```bash
+npm run deploy
+```
 
 ## Environment Variables
 
 | Variable | Default | Description |
 |----------|---------|-------------|
 | `PORT` | `8081` | Server port |
-| `STORAGE_BACKEND` | `memory` | Storage backend: `memory` or `redis` |
+| `STORAGE_BACKEND` | `memory` | Storage backend: `memory` or `redis` (not needed for cloudflare workers) |
 | `REDIS_URL` | `redis://localhost:6379` | Redis connection URL (if using Redis) |
 | `NOTE_TTL` | `60` | Note time-to-live in seconds |
 | `COMPANY_LOGO_URL` | - | Optional: URL to company logo image |
 | `COMPANY_SITE_URL` | - | Optional: URL to company website |
 
-## Storage Backends
+## Storage Backends (Not applicable for Cloudflare Workers)
 
 ### Memory Storage
 - Simple, no external dependencies
@@ -71,27 +97,4 @@ Access the app at `http://localhost:8081`
 
 ### Redis Storage
 - Persistent storage that survives server restart
-
-## Cloudflare Workers Deployment
-
-### Prerequisites
-- Cloudflare account (free tier works)
-- Install dependencies: `npm install`
-- Authenticate: `npx wrangler login`
-
-### Setup
-1. Create KV namespace:
-```bash
-npx wrangler kv namespace create "NOTES"
-```
-
-2. Update `wrangler.toml` with the namespace ID returned above:
-```toml
-kv_namespaces = [{ binding = "NOTES", id = "your-namespace-id" }]
-```
-
-3. Deploy:
-```bash
-npm run deploy
-```
 
