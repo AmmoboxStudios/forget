@@ -82,7 +82,7 @@ Access the app at `http://localhost:8081`
 ### Setup
 1. Create KV namespace:
 ```bash
-npx wrangler kv:namespace create "NOTES"
+npx wrangler kv namespace create "NOTES"
 ```
 
 2. Update `wrangler.toml` with the namespace ID returned above:
