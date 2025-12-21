@@ -4,7 +4,8 @@
 	"private": true,
 	"type": "module",
 	"scripts": {
-		"deploy": "wrangler deploy",
+		"build:assets": "node scripts/build-assets.js",
+		"deploy": "npm run build:assets && wrangler deploy",
 		"dev": "wrangler dev",
 		"start": "wrangler dev",
 		"server": "node src/server.js",
