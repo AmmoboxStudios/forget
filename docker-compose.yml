@@ -10,6 +10,8 @@ services:
       - REDIS_URL=redis://redis:6379
       - PORT=8081
       - NOTE_TTL=60
+      - COMPANY_SITE_URL=https://ammoboxstudios.com/
+      - COMPANY_LOGO_URL=https://ammoboxstudios.com/wp-content/uploads/2025/08/Logo-200x200-1.png
     depends_on:
       - redis
     restart: unless-stopped
