@@ -1,6 +1,18 @@
 name = "forget"
 main = "src/worker.js"
-compatibility_date = "2024-05-28"
+compatibility_date = "2025-12-21"
 workers_dev = true
+kv_namespaces = [{ binding = "NOTES", id = "c23e0e36330e4cc98b7ce23dc6e716d2" }]
 
-kv_namespaces = [{ binding = "NOTES", id = "" }]
+[assets]
+directory = "./public"
+
+[[routes]]
+pattern = "rahsia.automasi.my"
+custom_domain = true
+
+# Optional branding configuration
+# Uncomment and set these environment variables to customize the branding
+# [vars]
+# COMPANY_LOGO_URL = "https://example.com/logo.png"
+# COMPANY_SITE_URL = "https://example.com"
