@@ -30,6 +30,16 @@ export default {
       });
     }
 
+    // Branding configuration endpoint
+    if (request.method === 'GET' && url.pathname === '/config') {
+      return new Response(JSON.stringify({
+        companyLogoUrl: env.COMPANY_LOGO_URL || '',
+        companySiteUrl: env.COMPANY_SITE_URL || ''
+      }), {
+        headers: { 'Content-Type': 'application/json' }
+      });
+    }
+
     // API endpoints
     if (request.method === 'POST' && url.pathname === '/create') {
       return await handleCreate(request, storage);
@@ -48,6 +58,12 @@ export default {
           'Access-Control-Allow-Headers': 'Content-Type'
         }
       });
+    }
+
+    // For other requests, try to serve static assets from the public directory
+    // This is handled automatically by Workers Assets configuration in wrangler.toml
+    if (env.ASSETS) {
+      return env.ASSETS.fetch(request);
     }
 
     return new Response('Not found', { status: 404 });
