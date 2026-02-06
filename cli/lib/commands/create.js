@@ -1,5 +1,6 @@
 import { generateKey, encryptContent, keyToBase64 } from '../crypto.js';
 import { createNote } from '../api.js';
+import { colors } from '../colors.js';
 
 /**
  * Create a new encrypted note
@@ -14,7 +15,7 @@ export async function createCommand(text, options) {
 
     // Validate input
     if (!text || text.trim().length === 0) {
-      console.error('\x1b[31mError: Note content cannot be empty\x1b[0m');
+      console.error(colors.red('Error: Note content cannot be empty'));
       process.exit(1);
     }
 
@@ -36,13 +37,13 @@ export async function createCommand(text, options) {
     const shareUrl = `${url.origin}/forget?noteId=${noteId}#${keyString}`;
 
     // Output success message and URL
-    console.log('\x1b[32m✓ Note created successfully!\x1b[0m');
+    console.log(colors.green('✓ Note created successfully!'));
     console.log('\nShareable URL:');
-    console.log('\x1b[36m%s\x1b[0m', shareUrl);
-    console.log('\n\x1b[33m⚠ Warning: This note will self-destruct after being read once!\x1b[0m');
+    console.log(colors.cyan(shareUrl));
+    console.log('\n' + colors.yellow('⚠ Warning: This note will self-destruct after being read once!'));
 
   } catch (error) {
-    console.error('\x1b[31mError creating note:\x1b[0m', error.message);
+    console.error(colors.red('Error creating note:'), error.message);
     process.exit(1);
   }
 }
