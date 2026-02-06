@@ -1,5 +1,6 @@
 import { decryptContent, base64ToKey } from '../crypto.js';
 import { getNote } from '../api.js';
+import { colors } from '../colors.js';
 
 /**
  * Parse a Forget URL to extract noteId and key
@@ -57,7 +58,7 @@ export async function readCommand(urlOrNoteId, keyString, options) {
       baseUrl = options.url || 'http://localhost:8081';
 
       if (!key) {
-        console.error('\x1b[31mError: Encryption key is required\x1b[0m');
+        console.error(colors.red('Error: Encryption key is required'));
         console.error('Usage: forget read <url> OR forget read <noteId> <key>');
         process.exit(1);
       }
@@ -74,14 +75,14 @@ export async function readCommand(urlOrNoteId, keyString, options) {
     const plaintext = decryptContent(encryptedContent, keyBuffer);
 
     // Output the decrypted content
-    console.log('\n\x1b[32m✓ Note retrieved and decrypted successfully!\x1b[0m');
+    console.log('\n' + colors.green('✓ Note retrieved and decrypted successfully!'));
     console.log('\n--- Note Content ---');
     console.log(plaintext);
     console.log('--------------------\n');
-    console.log('\x1b[33m⚠ This note has been deleted from the server\x1b[0m');
+    console.log(colors.yellow('⚠ This note has been deleted from the server'));
 
   } catch (error) {
-    console.error('\x1b[31mError reading note:\x1b[0m', error.message);
+    console.error(colors.red('Error reading note:'), error.message);
     process.exit(1);
   }
 }
